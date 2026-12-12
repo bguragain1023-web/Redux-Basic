@@ -3,7 +3,7 @@ import counterReducer from "./counterSlice";
 
 const store = configureStore({
   reducer: {
-    couner: counterReducer,
+    counter: counterReducer,
   },
 });
 
