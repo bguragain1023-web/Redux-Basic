@@ -4,32 +4,29 @@ import reactLogo from "./assets/react.svg";
 import viteLogo from "./assets/vite.svg";
 import "./App.css";
 import { Display } from "./Display";
+import { useDispatch } from "react-redux";
+import { decrease, increase } from "./counterSlice";
 
 function App() {
-  const [count, setCount] = useState(0);
+  const dispatch = useDispatch();
+  const incr = () => {
+    dispatch(increase());
+  };
+  const dec = () => {
+    dispatch(decrease());
+  };
 
   return (
     <>
       <section id="center">
-        <Display count={count} />
+        <Display />
         <div>
           <span>
             {" "}
-            <button
-              type="button"
-              className="counter"
-              onClick={() => setCount((count) => count + 1)}
-            >
+            <button type="button" className="counter" onClick={incr}>
               +
             </button>
-          </span>
-
-          <span>
-            <button
-              type="button"
-              className="counter"
-              onClick={() => setCount((count) => count - 1)}
-            >
+            <button type="button" className="counter" onClick={dec}>
               -
             </button>
           </span>
